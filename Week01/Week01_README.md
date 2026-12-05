@@ -81,10 +81,8 @@ All my code and output is in the [notebook](Week01_Python_Fundamentals.ipynb). A
 - **Exercise 7, Caesar cipher:** It works with upper and lower case, wraps round from Z back to A, and leaves spaces and punctuation alone. I also wrote a short brute-force script that tries all 25 keys, to show how easy it is to break.
 - **Exercise 8, Hangman:** It picks a random word, ignores letters you've already guessed, and you can give it a list of guesses so it can be tested without typing.
 
-### Screenshots
-![VS Code setup](screenshots/vscode_setup.png)
-![Password checker](screenshots/password_checker.png)
-![Caesar brute force](screenshots/caesar_bruteforce.png)
+### Screenshots of quiz
+
 
 ---
 
