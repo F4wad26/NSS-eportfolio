@@ -84,6 +84,8 @@ All my code and output is in the [notebook](Week01_Python_Fundamentals.ipynb). A
 ### Screenshots of quiz
 
 
+<img width="985" height="638" alt="image" src="https://github.com/user-attachments/assets/1b983bc4-3c43-46f8-8439-8682c4a1e86f" />
+
 ---
 
 ## Problems I ran into
