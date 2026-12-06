@@ -4,7 +4,7 @@
 **Module:** IS53077A Networks and Systems Security
 **Course:** BSc Computer Science
 
-This is where I've kept my work from the weekly lab sessions for this module. Each week has its own folder with the the quiz from eachch week i done,code I wrote, evidence of it running, a write-up of how the security tools  work, and my own reflections on what I learned.
+This is where I've kept my work from the weekly lab sessions for this module. Each week has its own folder with the quiz from eachch week i done,code I wrote, evidence of it running, a write-up of how the security tools  work, and my own reflections on what I learned.
 
 ## Weekly Labs
 | Week | Topic | Link |
