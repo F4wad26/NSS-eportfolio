@@ -40,11 +40,11 @@ The messages are sent with Python's **socket** library: the receiver acts as a s
 3. Opened two terminal windows. Started `receiver.py` in the first one, which waits for a connection.
 4. Ran `sender.py` in the second one. The receiver printed the decrypted message.
 
-![Keys generated] 
+[Keys generated] 
 <img width="873" height="199" alt="Screenshot 2026-12-06 at 00 08 05" src="https://github.com/user-attachments/assets/4c8a5bc1-2fcc-4831-bc5a-509b94fede77" />
 
 
-![Receiver and sender running side by side](screenshots/sender_receiver.png)
+[Receiver and sender running side by side]<img width="462" height="273" alt="Screenshot 2026-12-06 at 00 36 47" src="https://github.com/user-attachments/assets/1bdb53c4-e724-492f-b1a0-329d6774f8c0" />
 
 The sender also prints the encrypted message in hex, so you can see it's unreadable on the way across. The receiver shows the encrypted AES key is 256 bytes, which makes sense because a 2048-bit RSA key produces 2048 / 8 = 256 bytes of output.
 
@@ -69,7 +69,8 @@ Then I played the attacker. If you only know the public key (17, 3233), you can 
 
 The script also shows that "textbook" RSA always gives the same output for the same input (65 → 2790 every time), so an attacker could spot repeated messages. That's why the lab uses **OAEP padding**, which adds randomness so the same message encrypts differently each time.
 
-![RSA by hand output](screenshots/rsa_by_hand.png)
+[RSA by hand output]<img width="536" height="443" alt="Screenshot 2026-12-06 at 00 17 49" src="https://github.com/user-attachments/assets/e8b7e40c-298c-4d14-8b75-3a9db1650760" />
+
 
 ---
 
@@ -80,12 +81,14 @@ The lab code keeps the message **confidential**, but when I looked at it against
 ### 1. No integrity: messages can be changed (cfb_tamper_demo.py)
 AES in CFB mode only hides the message. It doesn't check whether it was changed. In my demo, the message `TRANSFER TO ALICE: GBP 0100` is encrypted, and an "attacker" who never sees the key flips some bits in the ciphertext. The receiver decrypts `TRANSFER TO ALICE: GBP 9900` and has no idea anything is wrong. This works because CFB XORs the message with a keystream, so changing a bit in the ciphertext changes the same bit in the decrypted text.
 
-![CFB tamper demo](screenshots/cfb_tamper.png)
+![CFB tamper demo]<img width="460" height="142" alt="Screenshot 2026-12-06 at 00 18 57" src="https://github.com/user-attachments/assets/8712c736-0045-4073-ad79-1b1ccfc2cb1e" />
+
 
 ### 2. pickle can run an attacker's code (pickle_danger_demo.py)
 The receiver calls `pickle.loads()` on whatever arrives over the network. Pickle isn't just data: it can tell Python to run functions while loading. My demo builds a payload that runs a shell command the moment it's unpickled. On a real server, anyone who can connect to port 65432 could take over the machine. The Python docs specifically warn never to unpickle data you don't trust.
 
-![Pickle demo](screenshots/pickle_demo.png)
+![Pickle demo]<img width="562" height="157" alt="Screenshot 2026-12-06 at 00 19 49" src="https://github.com/user-attachments/assets/306c3529-54ee-40b4-b751-684c03846767" />
+
 
 ### 3. No authentication
 The public key is public, so **anyone** can encrypt a message and send it. The receiver can't tell who sent it. And if an attacker swapped `public_key.pem` for their own key before the sender used it (a man-in-the-middle attack), they could read everything. Real systems fix this with digital signatures and certificates (as in HTTPS).
@@ -116,7 +119,8 @@ python3 secure_sender.py "Meet at the library at 3pm" --tamper
 → Message rejected: it was tampered with or encrypted with the wrong key.
 ```
 
-![Secure version and tamper test](screenshots/secure_version.png)
+![Secure version and tamper test]<img width="410" height="225" alt="Screenshot 2026-12-06 at 00 25 29" src="https://github.com/user-attachments/assets/8efc3b87-80f2-468d-a9ac-53b1e91844d3" />
+
 
 This still doesn't fix authentication (problem 3). That would need the sender to sign messages with their own private key. Something to try later.
 
