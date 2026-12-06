@@ -16,6 +16,11 @@ python3 week03_auth_lab.py
 
 ---
 
+
+
+week 3 quiz screenshot - <img width="1053" height="745" alt="image" src="https://github.com/user-attachments/assets/9beb0ac5-3275-4dec-8c1c-6ece37dd30af" />
+
+
 ## Section 1 – Password Strength Analysis
 I wrote a "password meter" that gives points for length (8+ and 12+ characters) and for each type of character used (lowercase, uppercase, numbers, symbols). It also checks against a list of common passwords and works out the **entropy**: `length × log2(pool size)`. The pool size is how many possible characters there are. For example, lowercase only gives 26, and adding uppercase, numbers and symbols gives 94.
 
