@@ -126,11 +126,8 @@ This still doesn't fix authentication (problem 3). That would need the sender to
 ---
 
 ## Problems I ran into
-- **Receiver has to start first:** If the sender runs first, it fails with `ConnectionRefusedError`, because nothing is listening on the port yet.
-- **CFB deprecation warning:** The newer version of `cryptography` prints a warning that CFB has been moved to "decrepit" (outdated) ciphers and will be removed. That's a hint from the library developers that you shouldn't use it anymore, which led me to look into GCM.
-- **Changing a byte in CFB scrambles the next block:** My first tamper demo crashed with a `UnicodeDecodeError`. Changing a byte also messes up the next 16-byte block. I moved the part being changed to the end of the message so nothing came after it.
-- **Port already in use:** If I re-ran the receiver straight away, the port could still be held. I added `SO_REUSEADDR` in my version and used a different port (65433) so both versions could run.
-
+- When I first ran it, the receiver worked but I then ran the sender again in the same window and got ConnectionRefusedError. Took me a minute to realise the receiver had already shut down after the first message, so there was nothing listening anymore. Had to start the receiver again first.
+- Also kept getting "No such file or directory" because Terminal was still in my home folder, not Week02. Forgot you have to cd into the folder every time you open a new window.
 
 WEEK 2 QUIZ COMPLETION 
 
