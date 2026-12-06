@@ -42,7 +42,8 @@ Counting character types doesn't measure how *predictable* a password is. Better
 ## Section 2 – Don't Store Passwords, Store Hashes
 A hash is one-way: you can turn a password into a hash, but not the other way round. When someone logs in, you hash what they typed and compare it to the stored hash.
 
-<img width="410" height="225" alt="Screenshot 2026-12-06 at 00 25 29" src="https://github.com/user-attachments/assets/ebaaa20d-e8f3-440c-9db1-a53e1995fc35" />
+<img width="436" height="202" alt="image" src="https://github.com/user-attachments/assets/2d842838-9715-4492-a6fd-be9e4302a3d3" />
+
  Section 2 output
 
 - **MD5 and SHA-256** give short, fixed strings, and they're very fast. On my laptop SHA-256 did around a million or more hashes per second.
