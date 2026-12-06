@@ -49,7 +49,6 @@ The checker caught all four, including the sneaky `config.ini` change. The outpu
 
 I also added an **automatic response**, which the lab asked how to do: modified or deleted files are restored from a clean backup, and unknown new files are moved to a `quarantine/` folder. Re-checking afterwards showed everything matched the baseline again.
 
-![Uploading Screenshot 2026-12-06 at 01.48.43.png…]()
 How does it work with antivirus?Antivirus looks for *known bad* things. Integrity checking spots *any change*, so it can catch brand-new malware that antivirus has no signature for.
 
 Limitations If a rootkit is running at kernel level, it controls what my script sees when it reads a file. The check would have to be run from outside the infected system, for example by booting from a USB stick.
