@@ -13,9 +13,11 @@ python3 week07_pentest_lab.py
 | [`week07_pentest_lab.py`](week07_pentest_lab.py) | Recon, black-box header check, port scanner with banner grabbing, Nmap, report writer |
 | [`pentest_report.md`](pentest_report.md) | The findings report the script writes, sorted by severity |
 
-> **Ethics and scope:** The only machine I actively scanned was **my own laptop (127.0.0.1)**. For the public domain, I only used passive or low-risk lookups (DNS, public IP registration, WHOIS and one normal web request), which is the same information a browser gets. Scanning someone else's systems without written permission is illegal under the **Computer Misuse Act 1990**. A real pen test always starts with a signed scope agreement, called the **rules of engagement**.
 
----
+Week 7 quiz attempts :
+
+<img width="1023" height="590" alt="Screenshot 2026-12-06 at 14 49 33" src="https://github.com/user-attachments/assets/f99bd57d-541b-41be-9b2a-ed94c5c64f2f" />
+
 
 # Pen testing methodology
 | Phase | What happens | Where it is in my script |
