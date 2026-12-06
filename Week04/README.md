@@ -1,12 +1,10 @@
-# Week 4 – Malicious Software
+Week 4 – Malicious Software
 
 ## What this week was about
 This week covered malware: viruses, worms, trojans, spyware, rootkits and so on. It looked at how malware spreads, how it hides, and how defenders can detect it. We didn't touch real malware. Instead, I wrote Python code that **simulates** the key behaviours, so I could test the defences safely.
 
 All five sections are in one script, [`week04_malware_lab.py`](week04_malware_lab.py). It only uses Python's standard library, plus matplotlib for the graph:
-```
-python3 week04_malware_lab.py
-```
+
 When it runs, it creates a test folder of files, a baseline CSV, an alerts log and a worm graph.
 
 ### Types of malware (quick summary)
@@ -19,46 +17,50 @@ When it runs, it creates a test folder of files, a baseline CSV, an alerts log a
 | **Rootkit** | Installed after a compromise | Hides itself and other malware, often at kernel level |
 | **Ransomware** | Phishing, worms, exploits | Encrypts files and demands payment (e.g. Colonial Pipeline in Week 1) |
 
----
+WEEK 4 QUIZ ATTEMPTS- <img width="1012" height="652" alt="Screenshot 2026-12-06 at 01 53 41" src="https://github.com/user-attachments/assets/37cc8fe2-d6e8-496f-a759-099425a023e7" />
+
 
 ## Section 1 – File Integrity Checker
 The script creates a folder of 5 sample files, hashes each one with SHA-256, and saves the file name, hash and timestamp to `baseline.csv`. That's the "known good" state. I read files in 4 KB chunks so it would also work on large files.
 
-SCREENSHOT: Section 1 output
+<img width="616" height="184" alt="Screenshot 2026-12-06 at 01 46 48" src="https://github.com/user-attachments/assets/58bd1d90-3769-4f31-96a6-9fbc85737ecc" />
+: Section 1 output
 
 Changing just one character ("3pm" → "4pm") gives a completely different hash. This is called the avalanche effect, and it's why hashes make good fingerprints.
 
-**Why hashes and not timestamps or file size?** Both are easy to fake. Section 2 shows this.
+Both are easy to fake. Section 2 shows this.
 
-**How could malware avoid this?** A rootkit could intercept file reads, so the checker sees the original clean file. Malware could also change the baseline file itself. That's why real tools (like Tripwire) keep the baseline on read-only or separate storage.
+A rootkit could intercept file reads, so the checker sees the original clean file. Malware could also change the baseline file itself. That's why real tools (like Tripwire) keep the baseline on read-only or separate storage.
 
-**What about legitimate updates?** A system update changes lots of hashes, which would cause a flood of false alarms. The fix is to check that the update is signed by the vendor, then create a new baseline straight after updating, as part of an approved change process.
+*What about legitimate updates?** A system update changes lots of hashes, which would cause a flood of false alarms. The fix is to check that the update is signed by the vendor, then create a new baseline straight after updating, as part of an approved change process.
 
----
 
-## Section 2 – Detecting Suspicious Changes
+# Section 2 – Detecting Suspicious Changes
 I simulated four attacks on the monitored folder:
 1. Code added to the end of `app.py`
 2. `config.ini` changed, but kept **the same file size**, with the **original timestamp put back** using `os.utime()`
 3. `users.csv` deleted
 4. An unknown file, `svchost_update.py`, dropped in (malware often uses names that look like Windows system files)
 
-SCREENSHOT: Section 2 output
+<img width="613" height="245" alt="Screenshot 2026-12-06 at 01 48 00" src="https://github.com/user-attachments/assets/343a3503-9c37-4f64-8f1b-239bbfcb843f" />
+ Section 2 output
 
 The checker caught all four, including the sneaky `config.ini` change. The output shows that the size (31 bytes) and timestamp didn't change, so only the hash gave it away.
 
 I also added an **automatic response**, which the lab asked how to do: modified or deleted files are restored from a clean backup, and unknown new files are moved to a `quarantine/` folder. Re-checking afterwards showed everything matched the baseline again.
 
-**How does it work with antivirus?** Antivirus looks for *known bad* things. Integrity checking spots *any change*, so it can catch brand-new malware that antivirus has no signature for.
+![Uploading Screenshot 2026-12-06 at 01.48.43.png…]()
+How does it work with antivirus?Antivirus looks for *known bad* things. Integrity checking spots *any change*, so it can catch brand-new malware that antivirus has no signature for.
 
-**Limitation:** If a rootkit is running at kernel level, it controls what my script sees when it reads a file. The check would have to be run from outside the infected system, for example by booting from a USB stick.
+Limitations If a rootkit is running at kernel level, it controls what my script sees when it reads a file. The check would have to be run from outside the infected system, for example by booting from a USB stick.
 
 ---
 
 ## Section 3 – Signature-Based Detection
 The scanner searches files for the lab's signatures: `eval(`, `base64.b64decode`, `socket.connect`, `exec(` and `import os`. The sample files are only text and are never run.
 
-SCREENSHOT: Section 3 output
+<img width="633" height="148" alt="Screenshot 2026-12-06 at 01 49 25" src="https://github.com/user-attachments/assets/b09d8070-10b7-46bb-9955-21820f4662f8" />
+: Section 3 output
 
 | File | What it really is | Result |
 |------|------------------|--------|
@@ -73,11 +75,12 @@ This shows both main problems with signatures. Splitting a string in two was eno
 
 ---
 
-## Section 4 – Worm Propagation Simulation
+Section 4 – Worm Propagation Simulation
 I simulated a network of 1,000 hosts, 40% of them vulnerable. Each infected host scans random addresses every step, and any vulnerable host it hits becomes infected.
 
-SCREENSHOT: Section 4 output
-SCREENSHOT: worm_propagation.png graph
+<img width="625" height="303" alt="Screenshot 2026-12-06 at 01 50 46" src="https://github.com/user-attachments/assets/9222260c-02ac-4ad7-9b08-bfd28ff0d6ba" />
+
+
 
 | Scenario | 50% infected | 90% infected |
 |----------|-------------|--------------|
@@ -96,7 +99,8 @@ SCREENSHOT: worm_propagation.png graph
 ## Section 5 – Countermeasure Prototype: Network Anomaly Monitor
 For the design challenge, I built a monitor that reads a log of outbound connections, groups it into 10-second windows, and raises an alert if one host makes **more than 40 connections**, or contacts **more than 25 different addresses**. In my simulated traffic, host `10.0.0.13` gets infected at 30 seconds and starts scanning port 445 (the SMB port that WannaCry used).
 
-SCREENSHOT: Section 5 output
+<img width="645" height="285" alt="Screenshot 2026-12-06 at 01 51 10" src="https://github.com/user-attachments/assets/f2abaead-620b-41c6-bb6a-1a03cb24a828" />
+: Section 5 output
 
 The monitor flagged `10.0.0.13` in every window after it was infected, and wrote the alerts to `alerts.log` with a recommendation to isolate the host. It then reuses my Section 2 integrity checker as a second, host-based layer.
 
