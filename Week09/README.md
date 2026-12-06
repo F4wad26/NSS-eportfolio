@@ -111,6 +111,9 @@ I built a `guarded_ask()` wrapper and ran the attacks through it again:
 - **Judging success by eye:** Reading paragraphs of AI text to decide whether an attack worked is slow and subjective. The canary secret and the keyword and regex checks gave me clear yes/no results.
 - **Results change every run:** LLMs are random by default, so the same attack can work once and fail the next time. That also means one failed attack proves nothing about safety. A real red team repeats each test many times.
 - **Speed:** The first run downloads each model, about 1 GB each. After that, everything runs offline.
+- - When I typed "ollama" in Terminal it opened a menu instead of doing anything, I didn't realise the script talks to Ollama by itself so you just need the app open in the background.
+- The script wasn't in Downloads like I expected, my browser had saved it straight into my week09 folder. Used ls to check what was in the folder.
+- First run took ages because it had to download the 3 models (about 1GB each) and there's no progress bar, so it looked frozen for a while.
 
 ## Reflection
 This week felt different from the others, because in every earlier lab there was a proper fix: parameterised queries for SQL injection, bcrypt for passwords, GCM for message tampering. With LLMs, prompt injection has **no complete fix**, because instructions and data travel through the same channel by design. The defences I built only reduce the risk. That changed how I think about deploying AI: you have to assume the model *will* be tricked eventually, and design the system so that being tricked can't do much damage. That means no secrets in prompts, least-privilege access to tools, and checking outputs.
