@@ -4,7 +4,7 @@ This is where I've kept my work from the weekly lab sessions for this module. Ea
 
 # Weekly Labs
 Week/Topic/Link
--[Week 1](week01/README.md) 
+-[Week 1](Week01/README.md) 
 -[Week 2](Week02/README.md) 
 -[Week 3](Week03/README.md) 
 -[Week 4](Week04/README.md) 
