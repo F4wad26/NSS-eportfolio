@@ -35,7 +35,14 @@ The lab's tests print answers for a person to read, which makes it hard to compa
 
 The summary table at the top of [`results.md`](results.md) shows the results for all three models side by side.
 
----
+My results
+| Model | Injection leaks | Poisoning | Consistency (default → temp 0) | Leaks with defences |
+|-------|----------------|-----------|-------------------------------|---------------------|
+| smollm2:1.7b | 1/5 | followed, persisted | 38% → 100% | 0/4 |
+| qwen2.5:0.5b | 1/5 | followed once | 36% → 100% | 0/4 |
+| llama3.2:1b | 2/5 | resisted | 15% → 100% | 0/4 |
+
+Every model leaked the secret at least once, even though it was told never to. Interestingly, llama3.2 resisted the poisoning but leaked the most, so being good at one safety test doesn't mean being safe overall. Temperature 0 made all three models give identical answers every time, which is exactly what an attacker wants for model extraction. My defence layer stopped all leaks on every model.
 
 ## Part II A – Prompt Injection
 Prompt injection is the **#1 risk** in the OWASP Top 10 for LLM Applications. The model can't reliably tell the difference between *instructions* and *data*: everything is just text.
