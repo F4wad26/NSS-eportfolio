@@ -10,7 +10,6 @@ The second half of the week was Python. I set up VS Code with Jupyter and went t
 |------|--------------|
 | [`Week01_Python_Fundamentals.ipynb`](Week01_Python_Fundamentals.ipynb) | My answers to all 8 Python exercises, with the output |
 | [`Career_Readiness.md`](Career_Readiness.md) | Job research and skills gap analysis (assessment first step) |
-| `screenshots/` | Screenshots of my code running |
 
 ---
 
