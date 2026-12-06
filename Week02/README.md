@@ -29,7 +29,6 @@ The messages are sent with Python's **socket** library: the receiver acts as a s
 | [`pickle_danger_demo.py`](pickle_danger_demo.py) | Shows why `pickle.loads()` on network data is dangerous |
 | [`secure_sender.py`](secure_sender.py) / [`secure_receiver.py`](secure_receiver.py) | My improved version that fixes those problems |
 | `.gitignore` | Stops my private key being uploaded to GitHub |
-| [`Peer_Discussion.md`](Peer_Discussion.md) | Group work: career readiness discussion with a partner |
 
 ---
 
@@ -81,13 +80,13 @@ The lab code keeps the message **confidential**, but when I looked at it against
 ### 1. No integrity: messages can be changed (cfb_tamper_demo.py)
 AES in CFB mode only hides the message. It doesn't check whether it was changed. In my demo, the message `TRANSFER TO ALICE: GBP 0100` is encrypted, and an "attacker" who never sees the key flips some bits in the ciphertext. The receiver decrypts `TRANSFER TO ALICE: GBP 9900` and has no idea anything is wrong. This works because CFB XORs the message with a keystream, so changing a bit in the ciphertext changes the same bit in the decrypted text.
 
-![CFB tamper demo]<img width="460" height="142" alt="Screenshot 2026-12-06 at 00 18 57" src="https://github.com/user-attachments/assets/8712c736-0045-4073-ad79-1b1ccfc2cb1e" />
+[CFB tamper demo]<img width="460" height="142" alt="Screenshot 2026-12-06 at 00 18 57" src="https://github.com/user-attachments/assets/8712c736-0045-4073-ad79-1b1ccfc2cb1e" />
 
 
 ### 2. pickle can run an attacker's code (pickle_danger_demo.py)
 The receiver calls `pickle.loads()` on whatever arrives over the network. Pickle isn't just data: it can tell Python to run functions while loading. My demo builds a payload that runs a shell command the moment it's unpickled. On a real server, anyone who can connect to port 65432 could take over the machine. The Python docs specifically warn never to unpickle data you don't trust.
 
-![Pickle demo]<img width="562" height="157" alt="Screenshot 2026-12-06 at 00 19 49" src="https://github.com/user-attachments/assets/306c3529-54ee-40b4-b751-684c03846767" />
+[Pickle demo]<img width="562" height="157" alt="Screenshot 2026-12-06 at 00 19 49" src="https://github.com/user-attachments/assets/306c3529-54ee-40b4-b751-684c03846767" />
 
 
 ### 3. No authentication
@@ -119,7 +118,7 @@ python3 secure_sender.py "Meet at the library at 3pm" --tamper
 → Message rejected: it was tampered with or encrypted with the wrong key.
 ```
 
-![Secure version and tamper test]<img width="410" height="225" alt="Screenshot 2026-12-06 at 00 25 29" src="https://github.com/user-attachments/assets/8efc3b87-80f2-468d-a9ac-53b1e91844d3" />
+[Secure version and tamper test]<img width="410" height="225" alt="Screenshot 2026-12-06 at 00 25 29" src="https://github.com/user-attachments/assets/8efc3b87-80f2-468d-a9ac-53b1e91844d3" />
 
 
 This still doesn't fix authentication (problem 3). That would need the sender to sign messages with their own private key. Something to try later.
