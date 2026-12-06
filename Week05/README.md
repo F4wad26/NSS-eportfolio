@@ -102,7 +102,7 @@ Real penetration tests use both: a scanner for coverage, then a human to confirm
 ---
 
 ## Problems I ran into
-- **Choosing a safe target:** I didn't want to depend on a shared online lab, so I built my own app and made sure it only listens on `127.0.0.1`. Nothing outside my laptop can reach it, so the deliberately vulnerable code can't be attacked by anyone else.
+- **Choosing a safe target:** I didn't want to depend on a shared online lab, so I built my own app and made sure it only listens on my laptop can reach it.
 - **Testing without a running server:** Starting the server in one window and attacking from another was awkward, so I used Flask's built-in **test client**, which sends requests straight to the app. That made the tests quick and repeatable.
 - **Two versions without duplicating code:** I used one `--secure` switch, so each page has its vulnerable and fixed versions side by side, which makes the difference easy to see.
 - **The secure version still gives a sensible response:** With parameterised queries, `id=1'` just returns no results instead of crashing, which is what should happen.
