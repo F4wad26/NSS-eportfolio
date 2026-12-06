@@ -24,7 +24,7 @@ week 3 quiz screenshot - <img width="1053" height="745" alt="image" src="https:/
 ## Section 1 – Password Strength Analysis
 I wrote a "password meter" that gives points for length (8+ and 12+ characters) and for each type of character used (lowercase, uppercase, numbers, symbols). It also checks against a list of common passwords and works out the **entropy**: `length × log2(pool size)`. The pool size is how many possible characters there are. For example, lowercase only gives 26, and adding uppercase, numbers and symbols gives 94.
 
-![Uploading Screenshot 2026-12-06 at 01.14.06.png…]()
+
 <img width="949" height="146" alt="Screenshot 2026-12-06 at 01 05 12" src="https://github.com/user-attachments/assets/861fc5bd-e814-403e-b465-fe4740114bca" />
 : Section 1 output
 
