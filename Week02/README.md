@@ -40,7 +40,10 @@ The messages are sent with Python's **socket** library: the receiver acts as a s
 3. Opened two terminal windows. Started `receiver.py` in the first one, which waits for a connection.
 4. Ran `sender.py` in the second one. The receiver printed the decrypted message.
 
-![Keys generated](screenshots/generate_keys.png)
+![Keys generated] 
+<img width="873" height="199" alt="Screenshot 2026-12-06 at 00 08 05" src="https://github.com/user-attachments/assets/4c8a5bc1-2fcc-4831-bc5a-509b94fede77" />
+
+
 ![Receiver and sender running side by side](screenshots/sender_receiver.png)
 
 The sender also prints the encrypted message in hex, so you can see it's unreadable on the way across. The receiver shows the encrypted AES key is 256 bytes, which makes sense because a 2048-bit RSA key produces 2048 / 8 = 256 bytes of output.
