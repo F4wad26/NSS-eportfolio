@@ -19,7 +19,9 @@ python3 week03_auth_lab.py
 ## Section 1 – Password Strength Analysis
 I wrote a "password meter" that gives points for length (8+ and 12+ characters) and for each type of character used (lowercase, uppercase, numbers, symbols). It also checks against a list of common passwords and works out the **entropy**: `length × log2(pool size)`. The pool size is how many possible characters there are. For example, lowercase only gives 26, and adding uppercase, numbers and symbols gives 94.
 
-SCREENSHOT: Section 1 output
+![Uploading Screenshot 2026-12-06 at 01.14.06.png…]()
+<img width="949" height="146" alt="Screenshot 2026-12-06 at 01 05 12" src="https://github.com/user-attachments/assets/861fc5bd-e814-403e-b465-fe4740114bca" />
+: Section 1 output
 
 **Pass123 vs MyP@ssw0rd:** `Pass123` is only 7 characters with no symbols, so its entropy is around 42 bits. `MyP@ssw0rd` is longer and uses all four character types, which gives about 65 bits. Every extra bit doubles the number of guesses needed.
 
@@ -35,7 +37,8 @@ Counting character types doesn't measure how *predictable* a password is. Better
 ## Section 2 – Don't Store Passwords, Store Hashes
 A hash is one-way: you can turn a password into a hash, but not the other way round. When someone logs in, you hash what they typed and compare it to the stored hash.
 
-SCREENSHOT: Section 2 output
+<img width="410" height="225" alt="Screenshot 2026-12-06 at 00 25 29" src="https://github.com/user-attachments/assets/ebaaa20d-e8f3-440c-9db1-a53e1995fc35" />
+ Section 2 output
 
 - **MD5 and SHA-256** give short, fixed strings, and they're very fast. On my laptop SHA-256 did around a million or more hashes per second.
 - **bcrypt** looks like `$2b$12$...`. That one string holds the version (`2b`), the work factor (`12`), the salt (the next 22 characters) and the hash. That's why it doesn't need a separate salt column in the database.
@@ -46,7 +49,8 @@ SCREENSHOT: Section 2 output
 ---
 
 ## Section 3 – Salt and Pepper
-SCREENSHOT: Section 3 output
+<img width="1030" height="248" alt="image" src="https://github.com/user-attachments/assets/bbc632d2-9287-425e-89b0-75f09e6ca5be" />
+: Section 3 output
 
 1. **No salt:** Hashing `user123password` twice gives the exact same hash. So an attacker can use a **rainbow table** (a huge precomputed list of password → hash) and look passwords up instantly. If two users share a password, they also share a hash.
 2. **With salt:** A random salt is added to each password before hashing, so the same password gives a completely different hash each time. Rainbow tables stop working, and each password has to be attacked separately.
@@ -63,9 +67,7 @@ SCREENSHOT: Section 3 output
 
 ## Section 4 – Two-Factor Authentication (TOTP)
 TOTP adds "something you have" (your phone) on top of "something you know" (your password). The server and the phone share a secret key. Every 30 seconds, both use the key and the current time to work out the same 6-digit code.
-
-SCREENSHOT: Section 4 output
-SCREENSHOT: Phone authenticator app showing the same code
+<img width="1202" height="135" alt="image" src="https://github.com/user-attachments/assets/eb6561bc-c608-4832-a033-de9072c41962" />
 
 The script makes a QR code (`totp_qr.png`). I scanned it with an authenticator app, and the codes on my phone matched the ones the script printed. It also shows that a wrong code and a code from 2 minutes ago are both rejected. I set `valid_window=1` so a code from the previous or next 30 seconds is still accepted, in case the phone's clock is slightly off.
 
@@ -76,7 +78,8 @@ The script makes a QR code (`totp_qr.png`). I scanned it with an authenticator a
 ## Section 5 – Dictionary Attack Simulation (Challenge)
 I wrote a dictionary attack that hashes each word in a wordlist and compares it to the stolen hash.
 
-SCREENSHOT: Section 5 output
+<img width="490" height="175" alt="image" src="https://github.com/user-attachments/assets/2f8ec00e-5a59-4a12-8638-684f46593a69" />
+: Section 5 output
 
 - MD5 and SHA-256 hashes of `password` were cracked in **fractions of a millisecond**.
 - The lab says not to bother attacking bcrypt, but I tried it anyway to measure the difference. Even with only 12 guesses it took a noticeable amount of time.
@@ -94,9 +97,9 @@ I added two extra features that weren't in the lab:
 - **Same error message** for "user doesn't exist" and "wrong password". Otherwise an attacker could work out which usernames are real (user enumeration).
 - **Account lockout** after 5 failed attempts. This stops online brute-force attacks, where someone keeps trying passwords on the login page itself.
 
-SCREENSHOT: Section 6 output
+<img width="1197" height="379" alt="image" src="https://github.com/user-attachments/assets/a73228fb-c987-4e65-b4ad-d81e72491a44" />
+: Section 6 output
 
----
 
 ## Problems I ran into
 - **Installing the libraries:** `pip3 install bcrypt pyotp qrcode pillow` needed to run before the script would work.
