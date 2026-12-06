@@ -130,7 +130,12 @@ This still doesn't fix authentication (problem 3). That would need the sender to
 - **CFB deprecation warning:** The newer version of `cryptography` prints a warning that CFB has been moved to "decrepit" (outdated) ciphers and will be removed. That's a hint from the library developers that you shouldn't use it anymore, which led me to look into GCM.
 - **Changing a byte in CFB scrambles the next block:** My first tamper demo crashed with a `UnicodeDecodeError`. Changing a byte also messes up the next 16-byte block. I moved the part being changed to the end of the message so nothing came after it.
 - **Port already in use:** If I re-ran the receiver straight away, the port could still be held. I added `SO_REUSEADDR` in my version and used a different port (65433) so both versions could run.
-<!-- Add anything else that went wrong when you ran it -->
+
+
+WEEK 2 QUIZ COMPLETION 
+
+<img width="1009" height="655" alt="image" src="https://github.com/user-attachments/assets/7d83a72b-15d0-407d-ad33-ea3aabdc297e" />
+
 
 ## Reflection
 Before this lab, I thought of encryption as one thing: either something is encrypted or it isn't. Now I can see that encryption alone only covers confidentiality. The lab code hides the message perfectly well, but an attacker could still change it (integrity), pretend to be someone else (authentication), or take over the receiver through pickle. It's the CIA triad from Week 1 again. Getting one part right doesn't mean the system is secure.
