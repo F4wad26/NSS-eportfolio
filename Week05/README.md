@@ -15,9 +15,9 @@ Instead of scanning a shared online target, I built **my own deliberately vulner
 python3 attack_test.py
 ```
 
-> **Ethics:** The app only listens on `127.0.0.1` (my own laptop), so nothing outside my machine can reach it. You should never scan or attack a website you don't own or have written permission to test. Under the UK Computer Misuse Act 1990, unauthorised access is a criminal offence.
+Quiz for week 5:
+<img width="933" height="721" alt="image" src="https://github.com/user-attachments/assets/c202aa24-2ca9-41cb-84bd-4c36dd05f9d1" />
 
----
 
 ## The vulnerabilities I built in
 | Page | Vulnerability | OWASP Top 10 (2021) |
