@@ -1,6 +1,6 @@
 # Week 7 – Penetration Testing
 
-## What this week was about
+# What this week was about
 A penetration test is an **authorised**, simulated attack used to find weaknesses before real attackers do. This week covered the main phases of a pen test, the different types of test, and the first practical steps: reconnaissance and scanning, done in Python.
 
 I put the whole lab into one script, [`week07_pentest_lab.py`](week07_pentest_lab.py). It follows the pen-test methodology from recon to the final report:
@@ -17,7 +17,7 @@ python3 week07_pentest_lab.py
 
 ---
 
-## Pen testing methodology
+# Pen testing methodology
 | Phase | What happens | Where it is in my script |
 |-------|-------------|------------------------|
 | 1. Reconnaissance | Collect information (passive = no contact with the target, active = some contact) | Section 1 (domain lookup) and Section 2 (headers) |
@@ -27,7 +27,7 @@ python3 week07_pentest_lab.py
 | 5. Post-exploitation | Keep or expand access | Not done |
 | 6. Reporting | Write up findings with their severity | Section 5 (`pentest_report.md`) |
 
-### Types of test
+# Types of test
 | | Black box | White box |
 |---|-----------|-----------|
 | Tester knows | Almost nothing, like an outside attacker | Everything: code, network diagrams, credentials |
@@ -38,13 +38,16 @@ There's also **grey box**, which sits in between, such as testing with a normal 
 
 ---
 
-## 1. Reconnaissance – Domain Lookup
+# 1. Reconnaissance – Domain Lookup
 The lab script finds a domain's IP address, then asks a free API (ipapi.co) who owns that IP. I improved it in three ways:
 - `gethostbyname_ex()` returns **all** IP addresses. More than one usually means a load balancer or a CDN (content delivery network) is in front of the real server, which tells an attacker the real server is hidden.
 - It shows the **ASN** (the network owner), which helps work out whether a site is self-hosted or in the cloud.
 - It runs a **real WHOIS lookup** using the `whois` command built into macOS, to get the registrar, creation and expiry dates, and name servers. The lab's ipapi call actually describes the IP address, not the domain registration, so it isn't really a WHOIS lookup.
 
 I used `python.org` because the lab's example, `python.com`, isn't the official Python site, and I wanted a target that clearly belongs to the organisation I meant to look up.
+
+
+<img width="557" height="227" alt="Screenshot 2026-12-06 at 14 40 51" src="https://github.com/user-attachments/assets/1b3859b6-f4a8-4b19-b65c-af2af142a3b6" />
 
 ## 2. Black Box Recon – Web Server Headers
 A single `HEAD` request shows what the server reveals about itself. I extended the lab code to:
@@ -53,6 +56,9 @@ A single `HEAD` request shows what the server reveals about itself. I extended t
 - **Check the security headers** from Week 5 (HSTS, CSP, X-Frame-Options and others) and log each missing one as a finding
 
 If `Server` says "Unknown", the admin has hidden it on purpose, which is good practice. An attacker would then fall back on tools like Nmap, which identify the software from how it behaves.
+
+<img width="1436" height="219" alt="Screenshot 2026-12-06 at 14 41 09" src="https://github.com/user-attachments/assets/97c81873-d1f6-4950-b93f-8a291424e2e0" />
+
 
 ## 3. Port Scanning (my own laptop)
 A port scanner tries to connect to each port. If `connect_ex()` returns 0, something is listening. So the scan had something to find, my script starts two **test services** on my laptop: a web server on port 8080 and a fake SSH service on port 2222 that announces itself as an **old OpenSSH 7.4**.
@@ -75,7 +81,8 @@ Nmap is the industry-standard scanner. With `-sV` it works out the service and v
 ## 5. Reporting
 Every finding the script makes is stored with a phase and a severity, then written to `pentest_report.md`, sorted with the most serious first. Reporting is the part the client actually pays for: a scan nobody can understand is useless. A real report would also include an executive summary, evidence for each finding, and how to fix it.
 
----
+<img width="1435" height="122" alt="Screenshot 2026-12-06 at 14 43 41" src="https://github.com/user-attachments/assets/6fadfccc-81ce-4763-ad70-8974df70050e" />
+
 
 ## Problems I ran into
 - **Nothing to find:** Scanning my laptop with the lab's 4 ports found nothing open, which doesn't show much. Starting my own test services gave the scan something realistic to find, without touching anyone else's machine.
