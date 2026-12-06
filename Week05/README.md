@@ -35,34 +35,8 @@ python3 attack_test.py
 
 ## Results
 
-```
-============================================================================================
-Test                                            Vulnerable app      Secure app
-============================================================================================
-Reflected XSS                                   EXPLOITED           blocked
-   payload: /search?q=<script>alert('XSS')</script>
-Stored XSS                                      EXPLOITED           blocked
-   payload: guestbook comment <img onerror=...>
-SQL injection (data leak)                       EXPLOITED           blocked
-   payload: /user?id=1 OR 1=1
-SQL injection (login bypass)                    EXPLOITED           blocked
-   payload: username: admin' --
-Error message leak                              EXPLOITED           blocked
-   payload: /user?id=1'
-Open redirect                                   EXPLOITED           blocked
-   payload: /go?url=https://evil-phishing.example
-Missing security headers (CSP, X-Frame-Options) EXPLOITED           blocked
-   payload: check response headers
-Cookie without HttpOnly                         EXPLOITED           blocked
-   payload: check Set-Cookie header
-============================================================================================
-Vulnerable app: 8/8 attacks worked
-Secure app:     0/8 attacks worked
-```
+<img width="1216" height="409" alt="Screenshot 2026-12-06 at 15 31 38" src="https://github.com/user-attachments/assets/dc4b9d22-855c-428c-b442-9670acfdbb02" />
 
-All 8 attacks worked against the vulnerable version, and all 8 were blocked by the fixed version.
-
----
 
 ## How each attack works, and how I fixed it
 
@@ -137,7 +111,4 @@ Real penetration tests use both: a scanner for coverage, then a human to confirm
 What surprised me most is how small the difference is between vulnerable and secure code. The SQL injection fix is literally changing `{uid}` to `?`. The XSS fix is wrapping the input in `escape()`. Yet the vulnerable version let me dump every user's email and log in as admin without a password. Almost every vulnerability came down to the same mistake: **trusting user input** and treating it as code instead of data. This was also the theme of Week 1's input validation and Week 2's `pickle` problem.
 
 Building the target myself also changed how I see scanners. Because I knew exactly what was broken, I could check whether each attack really succeeded, rather than trusting a tool's report. I also used **defence in depth** again: escaping input *and* a CSP header, parameterised queries *and* hiding error messages. If one layer is missed, the next one still protects the user.
-
-The ethics side matters a lot for the career I want. The only real difference between a penetration tester and a criminal is permission. That's why I tested only my own app on my own machine. In a real job, every test needs a signed scope agreement first.
-
-**Next steps:** Run Wapiti against both versions and compare its findings with my manual results, to see which vulnerabilities the scanner catches and which it misses. Then try OWASP ZAP and Burp Suite, which are the tools used in industry.
+Suite, which are the tools used in industry.
