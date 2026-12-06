@@ -12,7 +12,7 @@ python3 static_triage.py Procmon.exe
 | File | What it is |
 |------|------------|
 | [`static_triage.py`](static_triage.py) | The full triage workflow: hashes, strings, PE header, imports, IOCs, YARA |
-| [`triage_report.json`](triage_report.json) | The report the script produces, the kind of thing a SOC pipeline would store |
+
 
 > The script works on a Mac, where a Windows executable **can't run even by accident**. Static analysis only reads the bytes. That's why it's the safe first step before any dynamic analysis in a sandbox.
 
